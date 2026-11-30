@@ -681,9 +681,12 @@ namespace NexusWindowsForm
                 AplicarEstadoPartida(estado);
                 Mensaje($"PARTIDA RESTAURADA. CADETE {nombreExplorador}; REALIDAD {realidad[^3..]}; NÚCLEOS {nucleosRecolectados.Count}/{nucleosNecesarios}.");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                Mensaje("NO SE PUDO CARGAR. REVISA SQL SERVER, EL ESQUEMA Y NEXUS_SQL_CONNECTION.");
+                Mensaje("ERROR AL CARGAR: REVISA LA CONEXIÓN Y LA BASE NEXUSGAME.");
+                MessageBox.Show(this,
+                    $"No se pudo cargar la partida desde SQL Server.\\n\\n{ex.Message}\\n\\nSi NexusGame o sus tablas no existen en esa instancia, ejecuta database/sql/01_crear_base.sql.",
+                    "NEXUS // ERROR SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
