@@ -68,4 +68,4 @@ Después, puedes guardar/cargar desde los botones del mapa o desde el menú prin
 
 ## Estado de verificación en este entorno
 
-La solución se compiló en Windows con 0 errores y 59 advertencias. En esta revisión, `sqlcmd` no pudo conectar con `(localdb)\\MSSQLLocalDB` y agotó el tiempo de espera; por eso los scripts y el flujo real guardar/cerrar/cargar siguen pendientes de comprobar. El paquete Windows está publicado en la GitHub Release [NEXUS v1.0.0](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/tag/v1.0.0); todavía requiere probarse en otro equipo.
+La solución se compiló en Windows con 0 errores y 59 advertencias. En esta revisión, `sqlcmd` no pudo conectar con `(localdb)\MSSQLLocalDB` y agotó el tiempo de espera; por eso los scripts y el flujo real guardar/cerrar/cargar siguen pendientes de comprobar. El paquete Windows está publicado en la GitHub Release [NEXUS v1.0.0](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/tag/v1.0.0); todavía requiere probarse en otro equipo.
