@@ -8,16 +8,72 @@ public sealed class RepositorioPartidasSql
 {
     private const int SlotId = 1;
 
-    public static string CadenaConexionConfigurada =>
-        Environment.GetEnvironmentVariable("NEXUS_SQL_CONNECTION") ??
+    private const string CadenaConexionPredeterminada =
         @"Data Source=(LocalDB)\MSSQLLocalDB;Initial Catalog=NexusGame;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=5";
+
+    public static string CadenaConexionConfigurada => ResolverCadenaConexion();
+
+    private static string ResolverCadenaConexion()
+    {
+        foreach (EnvironmentVariableTarget destino in new[]
+                 {
+                     EnvironmentVariableTarget.Process,
+                     EnvironmentVariableTarget.User,
+                     EnvironmentVariableTarget.Machine
+                 })
+        {
+            string? cadena = Environment.GetEnvironmentVariable("NEXUS_SQL_CONNECTION", destino);
+            if (!string.IsNullOrWhiteSpace(cadena))
+                return cadena.Trim();
+        }
+
+        return CadenaConexionPredeterminada;
+    }
+
+    private static SqlConnection AbrirConexion()
+    {
+        SqlConnectionStringBuilder configuracion;
+        try
+        {
+            configuracion = new SqlConnectionStringBuilder(CadenaConexionConfigurada);
+        }
+        catch (ArgumentException ex)
+        {
+            throw new InvalidOperationException(
+                "La variable NEXUS_SQL_CONNECTION no contiene una cadena de conexión válida.", ex);
+        }
+
+        SqlConnection conexion = new(configuracion.ConnectionString);
+        try
+        {
+            conexion.Open();
+            return conexion;
+        }
+        catch (SqlException ex)
+        {
+            conexion.Dispose();
+            string causa = ex.Number switch
+            {
+                2 or 26 or 40 or 53 =>
+                    "No se pudo localizar o alcanzar la instancia de SQL Server. Comprueba el nombre del servidor y que el servicio esté iniciado.",
+                4060 =>
+                    "SQL Server respondió, pero no se pudo abrir la base indicada. Crea NexusGame en esa misma instancia ejecutando database/sql/01_crear_base.sql.",
+                18456 =>
+                    "SQL Server rechazó el inicio de sesión. Comprueba los permisos de la cuenta que ejecuta NEXUS.",
+                _ => "SQL Server rechazó la conexión o la operación."
+            };
+
+            throw new InvalidOperationException(
+                $"{causa}\nServidor: {configuracion.DataSource}\nBase: {configuracion.InitialCatalog}\nCódigo SQL: {ex.Number}. {ex.Message}", ex);
+        }
+    }
 
     public void Guardar(EstadoPartida estado)
     {
         ArgumentNullException.ThrowIfNull(estado);
         Validar(estado);
 
-        using SqlConnection conexion = new(CadenaConexionConfigurada);
+        using SqlConnection conexion = AbrirConexion();
         conexion.Open();
         using SqlTransaction transaccion = conexion.BeginTransaction(IsolationLevel.Serializable);
         try
@@ -129,7 +185,7 @@ public sealed class RepositorioPartidasSql
 
     public EstadoPartida? Cargar()
     {
-        using SqlConnection conexion = new(CadenaConexionConfigurada);
+        using SqlConnection conexion = AbrirConexion();
         conexion.Open();
         EstadoPartida? estado;
         using (SqlCommand comando = new("""
@@ -201,7 +257,7 @@ public sealed class RepositorioPartidasSql
     /// <summary>Deletes the saved slot and its dependent rows atomically in SQL Server.</summary>
     public bool Eliminar()
     {
-        using SqlConnection conexion = new(CadenaConexionConfigurada);
+        using SqlConnection conexion = AbrirConexion();
         conexion.Open();
         using SqlTransaction transaccion = conexion.BeginTransaction();
         try
