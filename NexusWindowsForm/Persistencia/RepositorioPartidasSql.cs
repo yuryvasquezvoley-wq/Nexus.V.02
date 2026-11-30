@@ -74,7 +74,6 @@ public sealed class RepositorioPartidasSql
         Validar(estado);
 
         using SqlConnection conexion = AbrirConexion();
-        conexion.Open();
         using SqlTransaction transaccion = conexion.BeginTransaction(IsolationLevel.Serializable);
         try
         {
@@ -186,7 +185,6 @@ public sealed class RepositorioPartidasSql
     public EstadoPartida? Cargar()
     {
         using SqlConnection conexion = AbrirConexion();
-        conexion.Open();
         EstadoPartida? estado;
         using (SqlCommand comando = new("""
             SELECT NombreCadete, Edad, Realidad, PosicionX, PosicionY, Vida, Energia,
@@ -258,7 +256,6 @@ public sealed class RepositorioPartidasSql
     public bool Eliminar()
     {
         using SqlConnection conexion = AbrirConexion();
-        conexion.Open();
         using SqlTransaction transaccion = conexion.BeginTransaction();
         try
         {
