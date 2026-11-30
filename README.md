@@ -64,7 +64,8 @@ Después, puedes guardar/cargar desde los botones del mapa o desde el menú prin
 - [Pruebas y depuración](docs/PRUEBAS_DEBUGGING.md)
 - [Evidencias que debes enviar](docs/EVIDENCIAS_PARA_ENVIAR.md)
 - [Consultas SQL de verificación](database/sql/03_consultas_verificacion.sql)
+- [Evaluación de ingeniería](ENGINEERING_REVIEW.md)
 
 ## Estado de verificación en este entorno
 
-La solución se compiló en Windows con 0 errores y 60 advertencias del proyecto/SDK. La consola de desarrollo no pudo abrir LocalDB; SSMS sí mostró una conexión activa del usuario, pero no ejecuté consultas en esa ventana porque detectó interacción en curso. Ejecuta los scripts desde SSMS y captura el resultado antes de marcar guardado/recuperación como aprobados. El paquete Windows está publicado en la GitHub Release [NEXUS v1.0.0](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/tag/v1.0.0); todavía requiere probarse en otro equipo.
+La solución se compiló en Windows con 0 errores y 59 advertencias. En esta revisión, `sqlcmd` no pudo conectar con `(localdb)\\MSSQLLocalDB` y agotó el tiempo de espera; por eso los scripts y el flujo real guardar/cerrar/cargar siguen pendientes de comprobar. El paquete Windows está publicado en la GitHub Release [NEXUS v1.0.0](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/tag/v1.0.0); todavía requiere probarse en otro equipo.
