@@ -4,7 +4,9 @@ Juego 2D en C# y Windows Forms con registro de cadete, mapa, realidades, combate
 
 ## Descarga directa
 
-[⬇ Descargar NEXUS para Windows x64](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/latest/download/NEXUS-v1.0.1-win-x64.zip)
+[⬇ Descargar NEXUS para Windows x64 (ZIP)](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/download/v1.0.1/NEXUS-v1.0.1-win-x64.zip)
+
+El enlace apunta directamente al ZIP adjunto a la versión **v1.0.1**. La versión más reciente v1.0.2 no tiene un ZIP adjunto, por eso el enlace anterior que usaba `releases/latest/download` devolvía «página no encontrada».
 
 La descarga es un paquete ZIP. Extrae su contenido y ejecuta `NexusWindowsForm.exe`. El juego requiere **.NET 11 Desktop Runtime x64**. Para guardar o cargar partidas, configura SQL Server y crea la base de datos con `database/sql/01_crear_base.sql`.
 
@@ -69,4 +71,4 @@ Después, puedes guardar/cargar desde los botones del mapa o desde el menú prin
 
 ## Estado de verificación en este entorno
 
-Se compiló y empaquetó el juego para Windows x64 desde la rama `feature/nexus-windows-form`, commit `805944f`. NuGet mostró el aviso `NU1900` porque no pudo consultar los datos de vulnerabilidad del feed durante la compilación. No se completó una prueba de guardado y carga contra SQL Server en este entorno; ese flujo depende de que cada equipo configure y tenga disponible su instancia. La versión actual está en la GitHub Release [NEXUS v1.0.1](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/tag/v1.0.1).
+Se compiló y empaquetó el juego para Windows x64 desde la rama `feature/nexus-windows-form`, commit `805944f`. NuGet mostró el aviso `NU1900` porque no pudo consultar los datos de vulnerabilidad del feed durante la compilación. No se completó una prueba de guardado y carga contra SQL Server en este entorno; ese flujo depende de que cada equipo configure y tenga disponible su instancia. La versión empaquetada para descargar está en la GitHub Release [NEXUS v1.0.1](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/tag/v1.0.1).
