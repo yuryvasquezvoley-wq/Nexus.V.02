@@ -2,6 +2,12 @@
 
 Juego 2D en C# y Windows Forms con registro de cadete, mapa, realidades, combate, secuencia espacial y persistencia de una partida en SQL Server.
 
+## Descarga directa
+
+[⬇ Descargar NEXUS para Windows x64](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/latest/download/NEXUS-v1.0.0-win-x64.zip)
+
+La descarga es un paquete ZIP. Extrae su contenido y ejecuta `NexusWindowsForm.exe`. Para guardar o cargar partidas, configura SQL Server LocalDB y crea la base de datos con `database/sql/01_crear_base.sql`.
+
 ## Requisitos
 
 - Windows 10/11.
@@ -61,4 +67,4 @@ Después, puedes guardar/cargar desde los botones del mapa o desde el menú prin
 
 ## Estado de verificación en este entorno
 
-La solución se compiló en Windows con 0 errores y 60 advertencias del proyecto/SDK. La consola de desarrollo no pudo abrir LocalDB; SSMS sí mostró una conexión activa del usuario, pero no ejecuté consultas en esa ventana porque detectó interacción en curso. Ejecuta los scripts desde SSMS y captura el resultado antes de marcar guardado/recuperación como aprobados. El paquete Windows se generó en `output/release`; aún requiere probarse en otro equipo y adjuntarse a una GitHub Release.
+La solución se compiló en Windows con 0 errores y 60 advertencias del proyecto/SDK. La consola de desarrollo no pudo abrir LocalDB; SSMS sí mostró una conexión activa del usuario, pero no ejecuté consultas en esa ventana porque detectó interacción en curso. Ejecuta los scripts desde SSMS y captura el resultado antes de marcar guardado/recuperación como aprobados. El paquete Windows está publicado en la GitHub Release [NEXUS v1.0.0](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/tag/v1.0.0); todavía requiere probarse en otro equipo.
