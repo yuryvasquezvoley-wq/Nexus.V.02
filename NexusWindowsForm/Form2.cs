@@ -685,7 +685,7 @@ namespace NexusWindowsForm
             {
                 Mensaje("ERROR AL CARGAR: REVISA LA CONEXIÓN Y LA BASE NEXUSGAME.");
                 MessageBox.Show(this,
-                    $"No se pudo cargar la partida desde SQL Server.\\n\\n{ex.Message}\\n\\nSi NexusGame o sus tablas no existen en esa instancia, ejecuta database/sql/01_crear_base.sql.",
+                    $"No se pudo cargar la partida desde SQL Server.\n\n{ex.Message}\n\nSi NexusGame o sus tablas no existen en esa instancia, ejecuta database/sql/01_crear_base.sql.",
                     "NEXUS // ERROR SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
