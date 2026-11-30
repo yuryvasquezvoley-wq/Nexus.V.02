@@ -4,15 +4,16 @@ Juego 2D en C# y Windows Forms con registro de cadete, mapa, realidades, combate
 
 ## Descarga directa
 
-[⬇ Descargar NEXUS para Windows x64](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/latest/download/NEXUS-v1.0.0-win-x64.zip)
+[⬇ Descargar NEXUS para Windows x64](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/latest/download/NEXUS-v1.0.1-win-x64.zip)
 
-La descarga es un paquete ZIP. Extrae su contenido y ejecuta `NexusWindowsForm.exe`. Para guardar o cargar partidas, configura SQL Server LocalDB y crea la base de datos con `database/sql/01_crear_base.sql`.
+La descarga es un paquete ZIP. Extrae su contenido y ejecuta `NexusWindowsForm.exe`. El juego requiere **.NET 11 Desktop Runtime x64**. Para guardar o cargar partidas, configura SQL Server y crea la base de datos con `database/sql/01_crear_base.sql`.
 
 ## Requisitos
 
 - Windows 10/11.
-- Visual Studio con la carga **Desarrollo de escritorio de .NET** y el SDK .NET 11.
-- SQL Server LocalDB (incluido normalmente con Visual Studio) o una instancia SQL Server accesible.
+- .NET 11 Desktop Runtime x64 para ejecutar el ZIP.
+- Para abrir y compilar el código: Visual Studio con la carga **Desarrollo de escritorio de .NET** y el SDK .NET 11.
+- SQL Server LocalDB (incluido normalmente con Visual Studio) o una instancia SQL Server accesible para guardar y cargar partidas.
 - SQL Server Management Studio es opcional, útil para ejecutar los scripts y revisar las evidencias.
 
 ## Abrir, compilar y ejecutar
@@ -28,14 +29,14 @@ dotnet build Nexus.V.02.slnx
 En una consola con `sqlcmd` y acceso a LocalDB, desde la raíz del repositorio:
 
 ```powershell
-sqlcmd -S "(localdb)\MSSQLLocalDB" -E -i "database\sql\01_crear_base.sql"
-sqlcmd -S "(localdb)\MSSQLLocalDB" -E -i "database\sql\02_prueba_esquema.sql"
+sqlcmd -S "(localdb)\\MSSQLLocalDB" -E -i "database\\sql\\01_crear_base.sql"
+sqlcmd -S "(localdb)\\MSSQLLocalDB" -E -i "database\\sql\\02_prueba_esquema.sql"
 ```
 
 NEXUS usa por defecto:
 
 ```text
-Data Source=(LocalDB)\MSSQLLocalDB;Initial Catalog=NexusGame;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=5
+Data Source=(LocalDB)\\MSSQLLocalDB;Initial Catalog=NexusGame;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=5
 ```
 
 Para otra instancia, define `NEXUS_SQL_CONNECTION` antes de iniciar el juego. Ejemplo para PowerShell:
@@ -68,4 +69,4 @@ Después, puedes guardar/cargar desde los botones del mapa o desde el menú prin
 
 ## Estado de verificación en este entorno
 
-La solución se compiló en Windows con 0 errores y 59 advertencias. En esta revisión, `sqlcmd` no pudo conectar con `(localdb)\MSSQLLocalDB` y agotó el tiempo de espera; por eso los scripts y el flujo real guardar/cerrar/cargar siguen pendientes de comprobar. El paquete Windows está publicado en la GitHub Release [NEXUS v1.0.0](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/tag/v1.0.0); todavía requiere probarse en otro equipo.
+Se compiló y empaquetó el juego para Windows x64 desde la rama `feature/nexus-windows-form`, commit `805944f`. NuGet mostró el aviso `NU1900` porque no pudo consultar los datos de vulnerabilidad del feed durante la compilación. No se completó una prueba de guardado y carga contra SQL Server en este entorno; ese flujo depende de que cada equipo configure y tenga disponible su instancia. La versión actual está en la GitHub Release [NEXUS v1.0.1](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/tag/v1.0.1).
