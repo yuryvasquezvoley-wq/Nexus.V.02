@@ -830,6 +830,12 @@ namespace NexusWindowsForm
             panelJuego.Visible = true;
             panelJuego.BringToFront();
             lblEncabezado.BringToFront();
+
+            // Al cargar desde el menú, el panel del juego estaba oculto durante
+            // el primer cálculo de tamaños. Recalcular ahora que ya es visible
+            // evita que el mapa quede reducido a una esquina de la pantalla.
+            AjustarLayout();
+
             camaraX = jugadorX - panelMapa.ClientSize.Width / 2f;
             camaraY = jugadorY - panelMapa.ClientSize.Height / 2f;
             relojMovimiento.Start();
