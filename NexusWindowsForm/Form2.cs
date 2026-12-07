@@ -659,7 +659,7 @@ namespace NexusWindowsForm
             {
                 Mensaje("NO SE PUDO GUARDAR. REVISA SQL SERVER, EL ESQUEMA Y NEXUS_SQL_CONNECTION.");
                 MessageBox.Show(this,
-                    $"No se pudo guardar la partida en SQL Server.\\n\\n{ex.Message}\\n\\nComprueba que la base NexusGame exista y que NEXUS_SQL_CONNECTION apunte a la misma instancia.",
+                    $"No se pudo guardar la partida en SQL Server.\n\n{ex.Message}\n\nComprueba que la base NexusGame exista y que NEXUS_SQL_CONNECTION apunte a la misma instancia.",
                     "NEXUS // ERROR AL GUARDAR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
