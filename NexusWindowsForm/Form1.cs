@@ -7,8 +7,6 @@ namespace NexusWindowsForm
     {
         private ReproductorAudioBucle? audioMenu;
         private readonly RepositorioPartidasSql repositorioPartidas = new();
-        private EstadoPartida? ultimaPartida;
-        private readonly Button guardarPartida = new();
         private readonly Button cargarPartida = new();
         private readonly Button eliminarPartida = new();
 
@@ -24,14 +22,11 @@ namespace NexusWindowsForm
             }
             PrepararZonaClic(iniciar, "INICIAR JUEGO");
             PrepararZonaClic(salir, "SALIR");
-            PrepararZonaClic(guardarPartida, "GUARDAR PARTIDA");
             PrepararZonaClic(cargarPartida, "CARGAR PARTIDA");
             PrepararZonaClic(eliminarPartida, "ELIMINAR PARTIDA");
-            guardarPartida.Enabled = false;
-            guardarPartida.Click += guardarPartida_Click;
             cargarPartida.Click += cargarPartida_Click;
             eliminarPartida.Click += eliminarPartida_Click;
-            Controls.AddRange(new Control[] { guardarPartida, cargarPartida, eliminarPartida });
+            Controls.AddRange(new Control[] { cargarPartida, eliminarPartida });
             Resize += (_, _) => AjustarMenu();
             AjustarMenu();
         }
@@ -58,11 +53,11 @@ namespace NexusWindowsForm
             int ancho = Math.Min(380, Math.Max(260, (int)(ClientSize.Width * 0.30)));
             int alto = Math.Clamp((int)(ClientSize.Height * 0.067), 46, 58);
             int espacio = Math.Clamp((int)(ClientSize.Height * 0.012), 7, 12);
-            int total = alto * 5 + espacio * 4;
+            int total = alto * 4 + espacio * 3;
             int x = (ClientSize.Width - ancho) / 2;
             int limiteSuperior = Math.Max(20, ClientSize.Height - total - 20);
             int y = Math.Clamp((ClientSize.Height - total) / 2 + (int)(ClientSize.Height * 0.06), 20, limiteSuperior);
-            Button[] opciones = { iniciar, guardarPartida, cargarPartida, eliminarPartida, salir };
+            Button[] opciones = { iniciar, cargarPartida, eliminarPartida, salir };
             foreach (Button opcion in opciones)
             {
                 opcion.SetBounds(x, y, ancho, alto);
@@ -86,38 +81,9 @@ namespace NexusWindowsForm
             using Form2 juego = new() { CargarPartidaAlIniciar = cargarDesdeSql };
             Hide();
             juego.ShowDialog(this);
-            if (juego.EstadoAlCerrar != null)
-            {
-                ultimaPartida = juego.EstadoAlCerrar;
-                guardarPartida.Enabled = true;
-            }
             Show();
             Activate();
             audioMenu?.Iniciar();
-        }
-
-        private void guardarPartida_Click(object? sender, EventArgs e)
-        {
-            if (ultimaPartida == null)
-            {
-                MessageBox.Show(this,
-                    "Primero inicia o carga una partida y vuelve al menú. También puedes guardar desde el mapa.",
-                    "NEXUS // GUARDADO", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            try
-            {
-                repositorioPartidas.Guardar(ultimaPartida);
-                MessageBox.Show(this, "Partida guardada en SQL Server.", "NEXUS // GUARDADO",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(this,
-                    $"No se pudo guardar. Revisa la base NexusGame y la conexión SQL.\n\nDetalle: {ex.Message}",
-                    "NEXUS // ERROR SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
         }
 
         private void cargarPartida_Click(object? sender, EventArgs e) => AbrirJuego(cargarDesdeSql: true);
