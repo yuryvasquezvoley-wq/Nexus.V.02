@@ -11,7 +11,7 @@ Esta rama se prepara para pruebas externas (QA). La RC1 debe evaluarse siguiendo
 
 ## Descarga y ejecución
 
-**Código fuente — última versión de la rama RC1:** [Descargar NEXUS en ZIP](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/archive/refs/heads/feature/nexus-windows-form.zip). Este enlace siempre descarga el estado más reciente publicado en `feature/nexus-windows-form`.
+**Última versión:** [Descargar NEXUS en ZIP](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/archive/refs/heads/feature/nexus-windows-form.zip). Este enlace siempre descarga el estado más reciente publicado en `feature/nexus-windows-form`.
 
 **Versión ejecutable anterior:** [NEXUS v1.0.1 para Windows x64 (ZIP)](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/download/v1.0.1/NEXUS-v1.0.1-win-x64.zip). Este paquete es anterior a la RC1 y no incluye necesariamente los cambios más recientes.
 
