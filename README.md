@@ -1,74 +1,133 @@
 # NEXUS — Windows Forms
 
-Juego 2D en C# y Windows Forms con registro de cadete, mapa, realidades, combate, secuencia espacial y persistencia de una partida en SQL Server.
+Videojuego 2D de escritorio desarrollado en C# con Windows Forms. Incluye registro del cadete, exploración de dos realidades, enemigos y combate, recursos, secuencia arcade y persistencia de una partida mediante SQL Server.
 
-## Descarga directa
+## Release Candidate
 
-[⬇ Descargar NEXUS para Windows x64 (ZIP)](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/download/v1.0.1/NEXUS-v1.0.1-win-x64.zip)
+**Versión objetivo:** `v1.0.0-rc.1`  
+**Rama de trabajo:** `feature/nexus-windows-form`
 
-El enlace apunta directamente al ZIP adjunto a la versión **v1.0.1**. La versión más reciente v1.0.2 no tiene un ZIP adjunto, por eso el enlace anterior que usaba `releases/latest/download` devolvía «página no encontrada».
+Esta rama se prepara para pruebas externas (QA). La RC1 debe evaluarse siguiendo [la guía de instalación y pruebas](docs/QA_RC1.md). No se debe considerar validado el guardado/cargado con SQL Server hasta completar la prueba integral en una instancia disponible.
 
-La descarga es un paquete ZIP. Extrae su contenido y ejecuta `NexusWindowsForm.exe`. El juego requiere **.NET 11 Desktop Runtime x64**. Para guardar o cargar partidas, configura SQL Server y crea la base de datos con `database/sql/01_crear_base.sql`.
+## Descarga y ejecución
+
+La descarga empaquetada que ya existe es [NEXUS v1.0.1 para Windows x64 (ZIP)](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/download/v1.0.1/NEXUS-v1.0.1-win-x64.zip). Esta descarga es anterior a la RC1; no representa la nueva candidata.
+
+1. Extrae el ZIP en una carpeta local.
+2. Instala **.NET 11 Desktop Runtime x64** si el equipo no lo tiene.
+3. Ejecuta `NexusWindowsForm.exe`.
+
+Para compilar desde el código, consulta los pasos siguientes.
 
 ## Requisitos
 
-- Windows 10/11.
-- .NET 11 Desktop Runtime x64 para ejecutar el ZIP.
-- Para abrir y compilar el código: Visual Studio con la carga **Desarrollo de escritorio de .NET** y el SDK .NET 11.
-- SQL Server LocalDB (incluido normalmente con Visual Studio) o una instancia SQL Server accesible para guardar y cargar partidas.
-- SQL Server Management Studio es opcional, útil para ejecutar los scripts y revisar las evidencias.
+- Windows 10/11 de 64 bits.
+- .NET 11 SDK para compilar; .NET 11 Desktop Runtime x64 para ejecutar el paquete.
+- Visual Studio con la carga **Desarrollo de escritorio de .NET**, o CLI de .NET 11.
+- SQL Server LocalDB o una instancia SQL Server accesible para guardar, cargar y eliminar la partida.
+- SQL Server Management Studio o `sqlcmd` para ejecutar y verificar los scripts SQL (opcional).
 
-## Abrir, compilar y ejecutar
+## Instalación, configuración y compilación
 
-Abre `Nexus.V.02.slnx` en Visual Studio, selecciona `NexusWindowsForm` como proyecto de inicio y ejecuta. También puedes compilar desde la raíz:
-
-```powershell
-dotnet build Nexus.V.02.slnx
-```
-
-## Crear la base de datos
-
-En una consola con `sqlcmd` y acceso a LocalDB, desde la raíz del repositorio:
+Clona el repositorio y entra a su carpeta:
 
 ```powershell
-sqlcmd -S "(localdb)\\MSSQLLocalDB" -E -i "database\\sql\\01_crear_base.sql"
-sqlcmd -S "(localdb)\\MSSQLLocalDB" -E -i "database\\sql\\02_prueba_esquema.sql"
+git clone https://github.com/yuryvasquezvoley-wq/Nexus.V.02.git
+cd Nexus.V.02
+git checkout feature/nexus-windows-form
 ```
 
-NEXUS usa por defecto:
+Abre `Nexus.V.02.slnx` en Visual Studio, establece `NexusWindowsForm` como proyecto de inicio y ejecuta con F5. Desde PowerShell también puedes compilar:
+
+```powershell
+dotnet restore .\Nexus.V.02.slnx
+dotnet build .\Nexus.V.02.slnx -c Release
+```
+
+El ejecutable de compilación se genera dentro de `NexusWindowsForm\bin\Release\net11.0-windows\`.
+
+Para publicar una carpeta autocontenida para Windows x64:
+
+```powershell
+dotnet publish .\NexusWindowsForm\NexusWindowsForm.csproj -c Release -r win-x64 --self-contained true -o .\publish\win-x64
+```
+
+Ejecuta `publish\win-x64\NexusWindowsForm.exe`. La publicación autocontenida incluye el runtime de .NET, pero SQL Server sigue siendo un requisito independiente para las operaciones de persistencia.
+
+## Configuración de SQL Server
+
+El juego utiliza por defecto LocalDB:
 
 ```text
-Data Source=(LocalDB)\\MSSQLLocalDB;Initial Catalog=NexusGame;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=5
+Data Source=(LocalDB)\MSSQLLocalDB;Initial Catalog=NexusGame;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=5
 ```
 
-Para otra instancia, define `NEXUS_SQL_CONNECTION` antes de iniciar el juego. Ejemplo para PowerShell:
+Desde la raíz del repositorio, crea la base y ejecuta la prueba de esquema:
+
+```powershell
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -i "database\sql\01_crear_base.sql"
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -i "database\sql\02_prueba_esquema.sql"
+```
+
+Para utilizar otra instancia, configura la variable de entorno antes de abrir el juego. Ejemplo para una instancia local:
 
 ```powershell
 $env:NEXUS_SQL_CONNECTION = "Data Source=localhost;Initial Catalog=NexusGame;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=5"
 ```
 
-Después, puedes guardar/cargar desde los botones del mapa o desde el menú principal. **GUARDAR PARTIDA** en el menú conserva en SQL el estado de la sesión al volver desde el mapa; **CARGAR PARTIDA** abre directamente el último guardado y **ELIMINAR PARTIDA** borra el slot y sus datos relacionados en una transacción. Se necesita iniciar o cargar una sesión antes de guardar desde el menú. La partida no se guarda automáticamente.
+La cadena debe corresponder a una instancia existente, con la base `NexusGame` creada y permisos para la cuenta que ejecuta el juego. No publiques contraseñas, tokens ni cadenas de conexión con credenciales en GitHub. Para una instancia remota, el administrador debe habilitar y proteger el acceso de red; no expongas SQL Server directamente a Internet.
 
-## Base de código
+## Funcionalidades disponibles
 
-- `NexusWindowsForm/Form1.cs`: menú y música.
-- `NexusWindowsForm/Form2.cs`: registro y, después del inicio, mapa, controles, encuentros, recursos y guardado/carga.
-- `NexusWindowsForm/Form3.cs`: historia de misión y continuación hacia el mapa.
-- `NexusWindowsForm/Form4.cs`: secuencia arcade de meteoritos.
-- `NexusWindowsForm/Persistencia/`: modelo de estado, reglas simples y repositorio SQL Server.
-- `database/sql/`: creación del esquema, prueba transaccional y consultas de verificación.
-- `NexusWindowsForm/Resources/`: gráficos y audio del juego.
-- `docs/`: arquitectura, configuración, pruebas y evidencia.
+- Menú principal, registro de cadete e introducción de misión.
+- Exploración y cambio entre REALIDAD 102 y REALIDAD 999.
+- Movimiento, obstáculos, enemigos, encuentros y combate.
+- Gestión de vida, energía, conexión, células médicas y núcleos.
+- Secuencia arcade de meteoritos.
+- Guardar, continuar/cargar y eliminar el único espacio de partida en SQL Server.
+- Persistencia de datos principales, núcleos, enemigos, objetos y portales.
 
-## Documentos
+## Operaciones CRUD y persistencia
 
+El repositorio `RepositorioPartidasSql` implementa creación/actualización al guardar, lectura al cargar y eliminación del espacio guardado. Las operaciones SQL usan parámetros y transacciones. Para las colecciones relacionadas, guardar reemplaza sus filas dentro de la misma transacción.
+
+La base contiene cinco tablas: `Partida`, `NucleoPartida`, `EnemigoPartida`, `ObjetoPartida` y `PortalPartida`. El esquema actual permite **un solo espacio de guardado (SlotId = 1)**. El juego no realiza guardado automático: el usuario debe utilizar los controles de guardar.
+
+## Datos de prueba para QA
+
+No existe inicio de sesión ni usuario/contraseña de aplicación. Para probar el registro, se puede utilizar el cadete ficticio:
+
+- Nombre: `Cadete QA`
+- Edad: `20`
+
+Realiza las pruebas de guardado en una base de datos de prueba, nunca sobre datos personales o una base compartida sin autorización. Pasos y resultados esperados: [docs/QA_RC1.md](docs/QA_RC1.md).
+
+## Limitaciones conocidas y pendientes
+
+- El guardado utiliza un solo slot; no hay selección de múltiples partidas.
+- No existe guardado automático.
+- Guardar/cargar/eliminar requiere que SQL Server esté disponible y que la conexión esté correctamente configurada.
+- La revisión técnica anterior pudo compilar el proyecto, pero no logró completar la prueba integral de guardar, cerrar y continuar contra SQL Server. Esa validación queda como pendiente de QA y está registrada en GitHub Issues.
+- La compilación anterior reportó advertencias de NuGet (`NU1900`) al no poder consultar el feed de vulnerabilidades; revisar el resultado en el entorno de QA.
+- La aplicación es de escritorio para Windows; no es una aplicación web ni ofrece instalador MSI en esta entrega.
+
+## Documentación del proyecto
+
+- [Guía de QA RC1: instalación, ejecución y casos de prueba](docs/QA_RC1.md)
 - [Arquitectura y flujo](docs/ARQUITECTURA.md)
 - [Reconstrucción limpia y SQL](docs/RECONSTRUCCION.md)
 - [Pruebas y depuración](docs/PRUEBAS_DEBUGGING.md)
-- [Evidencias que debes enviar](docs/EVIDENCIAS_PARA_ENVIAR.md)
-- [Consultas SQL de verificación](database/sql/03_consultas_verificacion.sql)
-- [Evaluación de ingeniería](ENGINEERING_REVIEW.md)
+- [Evidencias para enviar](docs/EVIDENCIAS_PARA_ENVIAR.md)
+- [Scripts SQL](database/sql/)
+- [Engineering Review](ENGINEERING_REVIEW.md)
 
-## Estado de verificación en este entorno
+## Estructura principal
 
-Se compiló y empaquetó el juego para Windows x64 desde la rama `feature/nexus-windows-form`, commit `805944f`. NuGet mostró el aviso `NU1900` porque no pudo consultar los datos de vulnerabilidad del feed durante la compilación. No se completó una prueba de guardado y carga contra SQL Server en este entorno; ese flujo depende de que cada equipo configure y tenga disponible su instancia. La versión empaquetada para descargar está en la GitHub Release [NEXUS v1.0.1](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/tag/v1.0.1).
+- `NexusWindowsForm/Form1.cs`: menú principal.
+- `NexusWindowsForm/Form2.cs`: registro, mapa, controles, encuentros, recursos y persistencia.
+- `NexusWindowsForm/Form3.cs`: historia de misión.
+- `NexusWindowsForm/Form4.cs`: secuencia arcade.
+- `NexusWindowsForm/Persistencia/`: modelo de estado, reglas y repositorio SQL.
+- `database/sql/`: creación, prueba y verificación del esquema.
+- `NexusWindowsForm/Resources/`: recursos gráficos y de audio.
+- `docs/`: arquitectura, configuración, pruebas y evidencias.
