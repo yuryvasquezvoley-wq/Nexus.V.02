@@ -98,8 +98,6 @@ namespace NexusWindowsForm
             try
             {
                 bool eliminada = repositorioPartidas.Eliminar();
-                ultimaPartida = null;
-                guardarPartida.Enabled = false;
                 MessageBox.Show(this,
                     eliminada ? "La partida y sus datos fueron eliminados de SQL Server." : "No había una partida guardada para eliminar.",
                     "NEXUS // PARTIDA", MessageBoxButtons.OK, MessageBoxIcon.Information);
