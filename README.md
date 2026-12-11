@@ -11,7 +11,9 @@ Esta rama se prepara para pruebas externas (QA). La RC1 debe evaluarse siguiendo
 
 ## Descarga y ejecución
 
-La descarga empaquetada que ya existe es [NEXUS v1.0.1 para Windows x64 (ZIP)](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/download/v1.0.1/NEXUS-v1.0.1-win-x64.zip). Esta descarga es anterior a la RC1; no representa la nueva candidata.
+**Última versión:** [Descargar NEXUS en ZIP](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/archive/refs/heads/feature/nexus-windows-form.zip). Este enlace siempre descarga el estado más reciente publicado en `feature/nexus-windows-form`.
+
+**Versión ejecutable anterior:** [NEXUS v1.0.1 para Windows x64 (ZIP)](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/download/v1.0.1/NEXUS-v1.0.1-win-x64.zip). Este paquete es anterior a la RC1 y no incluye necesariamente los cambios más recientes.
 
 1. Extrae el ZIP en una carpeta local.
 2. Instala **.NET 11 Desktop Runtime x64** si el equipo no lo tiene.

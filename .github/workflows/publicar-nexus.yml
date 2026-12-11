@@ -1,0 +1,44 @@
+name: Publicar ejecutable NEXUS
+
+on:
+  push:
+    branches:
+      - feature/nexus-windows-form
+    paths:
+      - 'NexusWindowsForm/**'
+      - 'database/**'
+      - '.github/workflows/publicar-nexus.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+          include-prerelease: true
+
+      - name: Restaurar dependencias
+        run: dotnet restore .\NexusWindowsForm\NexusWindowsForm.csproj
+
+      - name: Publicar NEXUS para Windows x64
+        run: dotnet publish .\NexusWindowsForm\NexusWindowsForm.csproj -c Release -r win-x64 --self-contained true -o .\publish\win-x64
+
+      - name: Crear paquete ZIP
+        run: Compress-Archive -Path .\publish\win-x64\* -DestinationPath ".\Última versión gg.zip" -Force
+
+      - name: Subir ejecutable publicado
+        uses: actions/upload-artifact@v4
+        with:
+          name: Última versión gg
+          path: .\Última versión gg.zip
+          if-no-files-found: error
+          retention-days: 30
