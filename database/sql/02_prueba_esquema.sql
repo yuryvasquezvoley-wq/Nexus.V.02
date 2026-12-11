@@ -46,3 +46,12 @@ IF NOT EXISTS (SELECT 1 FROM dbo.NucleoPartida WHERE SlotId=1 AND NucleoId=N'PRU
 PRINT N'Prueba de tablas y lectura de estado correcta; se revierte la transacción.';
 ROLLBACK TRANSACTION;
 GO
+USE NexusGame;
+GO
+
+SELECT
+    TABLE_SCHEMA,
+    TABLE_NAME
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_TYPE = 'BASE TABLE';
+GO
