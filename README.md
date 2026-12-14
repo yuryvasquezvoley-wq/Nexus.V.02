@@ -29,7 +29,7 @@ El paquete es autocontenido para Windows x64 e incluye el runtime de .NET. SQL S
 ## Requisitos
 
 - Windows 10/11 de 64 bits.
-- .NET 11 SDK para compilar; .NET 11 Desktop Runtime x64 para ejecutar el paquete.
+- .NET 11 SDK para compilar. El paquete descargable es autocontenido e incluye el runtime necesario.
 - Visual Studio con la carga **Desarrollo de escritorio de .NET**, o CLI de .NET 11.
 - SQL Server LocalDB o una instancia SQL Server accesible para guardar, cargar y eliminar la partida.
 - SQL Server Management Studio o `sqlcmd` para ejecutar y verificar los scripts SQL (opcional).
