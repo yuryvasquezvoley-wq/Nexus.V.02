@@ -9,17 +9,22 @@ Videojuego 2D de escritorio desarrollado en C# con Windows Forms. Incluye regist
 
 Esta rama se prepara para pruebas externas (QA). La RC1 debe evaluarse siguiendo [la guía de instalación y pruebas](docs/QA_RC1.md). No se debe considerar validado el guardado/cargado con SQL Server hasta completar la prueba integral en una instancia disponible.
 
-## Descarga y ejecución
+## Descarga — Última versión gg
 
-**Última versión:** [Descargar NEXUS en ZIP](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/archive/refs/heads/feature/nexus-windows-form.zip). Este enlace siempre descarga el estado más reciente publicado en `feature/nexus-windows-form`.
+**Paquete más reciente para Windows x64:** [Descargar “Última versión gg” desde GitHub Actions](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/actions/runs/48865037505).
 
-**Versión ejecutable anterior:** [NEXUS v1.0.1 para Windows x64 (ZIP)](https://github.com/yuryvasquezvoley-wq/Nexus.V.02/releases/download/v1.0.1/NEXUS-v1.0.1-win-x64.zip). Este paquete es anterior a la RC1 y no incluye necesariamente los cambios más recientes.
+En la sección **Artifacts** de esa ejecución, descarga **“Última versión gg”**. El ZIP descargado por GitHub contiene el paquete `Última versión gg.zip`, que incluye `NexusWindowsForm.exe` y sus dependencias. Esta compilación corresponde al commit `1b6c0ba1e8bfe62109c54628627e46360d7e1736` de la rama `feature/nexus-windows-form`.
 
-1. Extrae el ZIP en una carpeta local.
-2. Instala **.NET 11 Desktop Runtime x64** si el equipo no lo tiene.
-3. Ejecuta `NexusWindowsForm.exe`.
+> Nota: GitHub Actions conserva este artefacto hasta el 10 de enero de 2027. Para una publicación permanente en Releases se debe adjuntar el ZIP como activo de una Release.
 
-Para compilar desde el código, consulta los pasos siguientes.
+### Instalación y ejecución
+
+1. Descarga el artefacto **“Última versión gg”** desde el enlace anterior.
+2. Abre el ZIP descargado y extrae el archivo interno `Última versión gg.zip`.
+3. Extrae el contenido de ese segundo ZIP en una carpeta de Windows.
+4. Ejecuta `NexusWindowsForm.exe`.
+
+El paquete es autocontenido para Windows x64 e incluye el runtime de .NET. SQL Server sigue siendo un requisito independiente para guardar, cargar y eliminar partidas.
 
 ## Requisitos
 
